@@ -1,35 +1,34 @@
-import { Tabs } from 'expo-router';
+import { Stack } from 'expo-router';
 import React from 'react';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
+export default function RootLayout() {
   return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
-        }}
-      />
-      <Tabs.Screen
-        name="explore"
-        options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
-        }}
-      />
-    </Tabs>
+    // SafeAreaProvider, uygulamanın en dışında olmalıdır
+    <SafeAreaProvider>
+      
+      {/* Stack, sayfalar arası geçişi yönetir (geri butonu dahil) */}
+      <Stack>
+        
+        {/* 1. Ana Sayfa (app/index.tsx) */}
+        <Stack.Screen
+          name="index" // Bu, app/index.tsx dosyasını temsil eder
+          options={{ 
+            title: 'Ürünler', // Ana sayfanın başlığı
+          }}
+        />
+        
+        {/* 2. Detay Sayfası (app/productDetailScreen.tsx) */}
+        <Stack.Screen
+          name="productDetailScreen" // app/productDetailScreen.tsx dosyasını temsil eder
+          options={{
+            title: 'Ürün Detayı', // Detay sayfasının başlığı
+            headerBackTitle: 'Geri', // iOS için geri buton yazısı
+            // headerShown: true (Bu varsayılandır, o yüzden yazmaya gerek yok)
+          }}
+        />
+        
+      </Stack>
+    </SafeAreaProvider>
   );
 }
